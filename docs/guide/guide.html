@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل سريع — وثّق المسح الضوئي</title>
+<style>
+  @font-face { font-family: 'Plex'; font-weight: 400; src: url(../../ui/fonts/plex-arabic-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex'; font-weight: 600; src: url(../../ui/fonts/plex-arabic-600.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex'; font-weight: 700; src: url(../../ui/fonts/plex-arabic-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex'; font-weight: 400; src: url(../../ui/fonts/plex-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Plex'; font-weight: 600; src: url(../../ui/fonts/plex-latin-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Plex'; font-weight: 700; src: url(../../ui/fonts/plex-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  :root { --ink: #2a5089; --ink9: #1d3f70; --ink0: #eef3fa; --ink1: #dce5f2; --brass: #cb961f; --brass0: #fbf6ea; --green: #15803d; --green0: #e9f7ef; --red: #b42318; --muted: #5b6472; --border: #dfe4eb; }
+  html, body { margin: 0; }
+  body { font-family: 'Plex', Tahoma, sans-serif; color: #172131; font-size: 11.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 186mm; height: 272mm; position: relative; overflow: hidden; }
+  .page + .page { break-before: page; }
+
+  header { display: flex; align-items: center; gap: 4mm; padding-bottom: 3mm; border-bottom: 1mm solid var(--ink); margin-bottom: 4mm; }
+  header img { width: 16mm; height: 16mm; }
+  header h1 { margin: 0; font-size: 20pt; line-height: 1.2; color: var(--ink9); }
+  header p { margin: 0.5mm 0 0; color: var(--muted); font-size: 11pt; }
+  header .tag { margin-right: auto; background: var(--brass0); color: #7a560b; border: 0.4mm solid #f3e8cb; border-radius: 3mm; padding: 2mm 4mm; font-weight: 700; font-size: 11.5pt; white-space: nowrap; }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .step { border: 0.4mm solid var(--border); border-radius: 4mm; padding: 3mm 4mm; display: flex; flex-direction: column; gap: 1.8mm; break-inside: avoid; }
+  .step .head { display: flex; align-items: center; gap: 3mm; }
+  .num { width: 9.5mm; height: 9.5mm; flex: none; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14pt; }
+  .step h2 { margin: 0; font-size: 14pt; line-height: 1.3; color: var(--ink9); }
+  .step p { margin: 0; font-size: 11.3pt; }
+  .shot { border: 0.35mm solid var(--border); border-radius: 2.5mm; background: #f4f6f9; padding: 1.5mm; display: grid; place-items: center; margin-top: auto; }
+  .shot img { max-width: 100%; max-height: 22mm; display: block; }
+  .btn { display: inline-flex; align-items: center; gap: 1.5mm; padding: 0.6mm 3mm; border-radius: 2mm; font-weight: 700; font-size: 11pt; white-space: nowrap; vertical-align: middle; }
+  .btn-blue { background: var(--ink); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-light { background: #fff; color: #172131; border: 0.35mm solid #c9d0da; }
+  .q { font-weight: 700; color: var(--ink9); }
+  .go { display: flex; gap: 2mm; align-items: baseline; margin-top: 1mm; }
+  .go b { white-space: nowrap; }
+  .arrow { color: var(--brass); font-weight: 700; }
+
+  .tips { margin-top: 3.5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+  .tip { display: flex; align-items: center; gap: 3mm; background: var(--ink0); border-radius: 3mm; padding: 2.2mm 3.5mm; font-size: 10.8pt; break-inside: avoid; }
+  .tip .ic { width: 10mm; height: 10mm; flex: none; border-radius: 2.5mm; background: #fff; color: var(--ink); display: grid; place-items: center; border: 0.3mm solid var(--ink1); }
+  .tip.calm { background: var(--green0); grid-column: 1 / -1; }
+  .tip.calm .ic { color: var(--green); border-color: #c8ecd6; }
+  .tip b { color: var(--ink9); }
+  .tip.calm b { color: var(--green); }
+
+  .list { display: flex; flex-direction: column; gap: 2.8mm; }
+  .row { display: flex; gap: 4mm; align-items: flex-start; border: 0.4mm solid var(--border); border-radius: 4mm; padding: 2.5mm 4mm; break-inside: avoid; }
+  .row h2 { margin: 0 0 0.5mm; font-size: 13.5pt; color: var(--ink9); }
+  .row p { margin: 0; }
+  .row .shot { margin-top: 2.5mm; }
+  .section { font-size: 14pt; font-weight: 700; color: var(--ink9); margin: 3.5mm 0 2mm; display: flex; align-items: center; gap: 2.5mm; }
+  .section:before { content: ''; width: 2mm; height: 7mm; border-radius: 1mm; background: var(--brass); }
+  .tree { font-size: 11.3pt; background: #f4f6f9; border-radius: 3mm; padding: 2.5mm 5mm; line-height: 1.75; }
+  .tree .f { font-weight: 700; color: var(--ink9); }
+  .tree .d { padding-right: 7mm; }
+  .tree .dd { padding-right: 14mm; }
+  .tree .m { color: var(--muted); font-size: 10.5pt; }
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .faq div { border: 0.4mm solid var(--border); border-radius: 3mm; padding: 2.5mm 3.5mm; font-size: 10.8pt; break-inside: avoid; }
+  .faq b { display: block; color: var(--ink9); font-size: 12pt; margin-bottom: 0.5mm; }
+  footer { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 9.5pt; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ page 1: every day -->
+<section class="page">
+  <header>
+    <img src="../../ui/img/seal.png" alt="">
+    <div>
+      <h1>إزاي تمسح أوراق موكل؟</h1>
+      <p>6 خطوات بس. امشي عليها بالترتيب، والبرنامج هيقولك تعمل إيه في كل خطوة.</p>
+    </div>
+    <span class="tag">علّقها جنب السكانر</span>
+  </header>
+
+  <div class="steps">
+    <div class="step">
+      <div class="head"><span class="num">1</span><h2>افتح البرنامج</h2></div>
+      <p>دوس دبل كليك على <b>WatheqScanner</b> — علامته ختم المكتب.</p>
+      <div class="shot" style="padding:3mm"><img src="../../ui/img/seal.png" style="height:12mm"></div>
+    </div>
+
+    <div class="step">
+      <div class="head"><span class="num">2</span><h2>اكتب اسم الموكل</h2></div>
+      <p>اكتب الاسم زي ما هو في البطاقة، وبعدين دوس <span class="btn btn-blue">ابدأ</span></p>
+      <div class="shot"><img src="img/name.png"></div>
+    </div>
+
+    <div class="step">
+      <div class="head"><span class="num">3</span><h2>اختار نوع الورقة</h2></div>
+      <p>دوس على نوع الورقة اللي في إيدك: توكيل، صحيفة دعوى، حكم…<br>
+        <span style="color:var(--muted)">لو الورقة تبع قضية، اكتب رقم القضية فوق الأول.</span></p>
+      <div class="shot"><img src="img/type.png"></div>
+    </div>
+
+    <div class="step">
+      <div class="head"><span class="num">4</span><h2>امسح الورق</h2></div>
+      <p>حط الورقة في السكانر ودوس زرار المسح. <b>الورقة هتظهر في البرنامج لوحدها.</b><br>
+        امسح كل ورق المستند ده، ورقة ورا ورقة.</p>
+      <div class="shot"><img src="img/pages.png" style="max-height:25mm"></div>
+    </div>
+
+    <div class="step">
+      <div class="head"><span class="num">5</span><h2>احفظ المستند</h2></div>
+      <p>لما ورق المستند يخلص، دوس الزرار الأخضر:<br><span class="btn btn-green">✓ انتهيت — احفظ المستند</span></p>
+      <div class="shot"><img src="img/save.png"></div>
+    </div>
+
+    <div class="step">
+      <div class="head"><span class="num">6</span><h2>اختار اللي بعده</h2></div>
+      <div class="go"><span class="arrow">◀</span><span><span class="q">«مستند آخر لنفس الموكل»</span> لو لسه فيه ورق ليه ← ارجع لخطوة <b>3</b></span></div>
+      <div class="go"><span class="arrow">◀</span><span><span class="q">«انتهيت من هذا الموكل»</span> لو ورقه خلص ← ارجع لخطوة <b>2</b></span></div>
+      <div class="shot"><img src="img/choices.png" style="max-height:19mm"></div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>
+      <span><b>الورقة مقلوبة؟</b> دوس زرار التدوير اللي تحتها.</span></div>
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></span>
+      <span><b>ورقة اتمسحت مرتين؟</b> دوس زرار الحذف اللي تحتها.</span></div>
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+      <span><b>عايز تشوف الورقة كبيرة؟</b> دوس عليها.</span></div>
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.3 2.4c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 16.8h.01"/></svg></span>
+      <span><b>نسيت حاجة؟</b> دوس «مساعدة» فوق في البرنامج.</span></div>
+    <div class="tip calm"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></span>
+      <span><b>متقلقش من الغلط:</b> مفيش أي ورقة بتتمسح خالص. البرنامج بيسألك قبل أي حاجة مهمة، ولو قفلته بالغلط الصور بتفضل محفوظة.</span></div>
+  </div>
+</section>
+
+<!-- ================================================================ page 2: first time, files, problems -->
+<section class="page">
+  <header>
+    <img src="../../ui/img/seal.png" alt="">
+    <div>
+      <h1>أول مرة بس: ربط السكانر بالبرنامج</h1>
+      <p>بتتعمل مرة واحدة على الجهاز، وبعد كده البرنامج بيشتغل على طول.</p>
+    </div>
+    <span class="tag">مرة واحدة</span>
+  </header>
+
+  <div class="list">
+    <div class="row"><span class="num">1</span><div>
+      <h2>انسخ فولدر البرنامج كله على الجهاز</h2>
+      <p>مثلًا على سطح المكتب. <b>انسخ الفولدر كله</b> مش البرنامج لوحده، ومفيش أي تسطيب.</p>
+    </div></div>
+
+    <div class="row"><span class="num">2</span><div>
+      <h2>افتح البرنامج</h2>
+      <p>هتظهر شاشة <span class="q">«أهلًا بك! خطوة واحدة قبل البدء»</span>.
+        <br><span style="color:var(--muted)">لو ظهرت رسالة <b dir="ltr">Windows protected your PC</b>: دوس <b dir="ltr">More info</b> وبعدين <b dir="ltr">Run anyway</b>.</span></p>
+    </div></div>
+
+    <div class="row"><span class="num">3</span><div>
+      <h2>خلّي السكانر يحفظ صوره في فولدر البرنامج</h2>
+      <p>في شاشة البرنامج دوس <span class="btn btn-light">⧉ نسخ المسار</span> ← افتح برنامج السكانر بتاع المكتب ← في إعداداته دوّر على
+        مكان الحفظ (<b dir="ltr">Save to</b> أو <b dir="ltr">Destination</b>) ← امسح اللي مكتوب والصق المسار (<b dir="ltr">Ctrl+V</b>).
+        <br>وخلّي نوع الملف <b dir="ltr">PNG</b> أو <b dir="ltr">JPG</b>، والدقة <b dir="ltr">200</b> أو <b dir="ltr">300 DPI</b>.</p>
+    </div></div>
+
+    <div class="row"><span class="num">4</span><div style="flex:1">
+      <h2>امسح أي ورقة للتجربة</h2>
+      <p>لما يظهر تحت الشريط الأخضر ده، يبقى كده تمام — دوس <span class="btn btn-green">✓ ابدأ العمل</span></p>
+      <div class="shot"><img src="img/setup-ok.png" style="max-height:13mm"></div>
+    </div></div>
+  </div>
+
+  <div class="section">الملفات بتتحفظ فين؟</div>
+  <div class="tree">
+    <div>جنب البرنامج فيه فولدر اسمه <span class="f">«الأرشيف»</span> <span class="m">— ده فيه كل الشغل</span></div>
+    <div class="d">جواه فولدر لكل موكل باسمه، مثلًا <span class="f">«أحمد محمد علي»</span></div>
+    <div class="dd">جواه ملفات <b dir="ltr">PDF</b> بالترتيب: <b>01 - توكيل</b> · <b>02 - صحيفة دعوى</b> · <b>03 - حكم</b> …
+      <span class="m">(ولو كتبت رقم قضية، ورقها بيتحط في فولدر باسم القضية)</span></div>
+  </div>
+
+  <div class="section">لو حصلت مشكلة</div>
+  <div class="faq">
+    <div><b>الورقة مش بتظهر في البرنامج؟</b>اتأكد إن برنامج السكانر بيحفظ في فولدر «وارد السكانر». من البرنامج: «الإعدادات» ← «معالج ربط السكانر».</div>
+    <div><b>قفلت البرنامج من غير ما تحفظ؟</b>الصور مبتضيعش. افتحه تاني وابدأ نفس الموكل، وهيسألك عليها.</div>
+    <div><b>اسم الموكل موجود قبل كده؟</b>البرنامج هيسألك: نفس الشخص (يكمّل في ملفه) ولا شخص تاني بنفس الاسم (زوّد اسم الجد).</div>
+    <div><b>مسحت ورقة لموكل غلط؟</b>احذفها من زرار الحذف اللي تحتها قبل الحفظ، وهي بتتنقل لفولدر «_مستبعد» مش بتتمسح.</div>
+  </div>
+</section>
+
+</body>
+</html>

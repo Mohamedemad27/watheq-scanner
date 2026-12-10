@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Watheq Scanner: an .exe for .NET Framework 4.8, which ships with Windows 10 and 11, so the office PC needs nothing
+       installed. The interface (ui\) is embedded in the .exe and drawn by WebView2, the Edge engine built into Windows;
+       without WebView2 the program falls back to its classic window. Build with build.cmd. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>WatheqScanner</AssemblyName>
+    <RootNamespace>WatheqScanner</RootNamespace>
+    <Product>وثّق - المسح الضوئي</Product>
+    <AssemblyTitle>وثّق - المسح الضوئي</AssemblyTitle>
+    <Version>2.0.0</Version>
+    <Nullable>disable</Nullable>
+    <ApplicationIcon>seal.ico</ApplicationIcon>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <!-- WebView2Loader.dll for 64-bit Windows only next to the .exe (no x86/arm64 sub-folders) -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <WebView2LoaderPreference>Static</WebView2LoaderPreference>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ui\**\*" LogicalName="ui/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="طريقة الاستخدام.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the printable two-page guide (source: docs\guide\guide.html, printed to PDF with Edge) -->
+    <None Include="docs\guide\guide.pdf" Link="دليل مصور - اطبعني.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+</Project>

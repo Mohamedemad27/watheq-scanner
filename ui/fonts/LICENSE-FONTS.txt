@@ -1,0 +1,4 @@
+IBM Plex Sans Arabic (plex-*.woff2)
+Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+The same font files Watheq's web frontend uses (from the @fontsource/ibm-plex-sans-arabic package).

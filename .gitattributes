@@ -1,0 +1,3 @@
+# Windows scripts keep CRLF; everything else is normalised to LF in the repository
+* text=auto
+*.cmd text eol=crlf
